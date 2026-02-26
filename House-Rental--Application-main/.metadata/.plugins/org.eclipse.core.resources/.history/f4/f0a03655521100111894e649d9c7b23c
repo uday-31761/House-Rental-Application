@@ -1,0 +1,99 @@
+#spring.application.name=HouseRender
+#
+## ===================================================================
+## DATABASE CONFIGURATION (PostgreSQL)
+## ===================================================================
+## Replace with your actual database URL
+#spring.datasource.url=jdbc:postgresql://db.szrdgankmpfbfowclrii.supabase.co:5432/postgres
+#spring.datasource.username=postgres
+#spring.datasource.password=House@Rental123
+#
+## JPA Properties
+#spring.jpa.hibernate.ddl-auto=update
+## 'update' will automatically update the schema based on your entities.
+## Use 'validate' in production for safety.
+#spring.jpa.show-sql=true
+## Shows the SQL queries in the console, useful for debugging.
+#spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+#spring.jpa.properties.hibernate.format_sql=true
+#
+#
+## ===================================================================
+## JWT SECRET CONFIGURATION
+## ===================================================================
+## IMPORTANT: Use a long, random, and secure string for your JWT secret.
+## You can generate one from https://www.lastpass.com/features/password-generator
+#app.jwt.secret=b`M383(]34uO
+## Token validity in milliseconds (e.g., 24 hours)
+#app.jwt.expiration-in-ms=86400000
+#
+#
+## ===================================================================
+## CLOUDINARY CONFIGURATION
+## ===================================================================
+## Replace with your actual Cloudinary credentials
+#cloudinary.cloud_name=Root
+#cloudinary.api_key=689836127981171
+#cloudinary.api_secret=XStYihCX4nR-rjriTpd5ygpKyMk
+#
+#
+## ===================================================================
+## SERVER CONFIGURATION
+## ===================================================================
+#server.port=8080
+## Sets the port for the backend server.
+
+
+
+
+# ===============================
+# APPLICATION
+# ===============================
+spring.application.name=HouseRender
+
+# ===============================
+# DATABASE CONFIGURATION (SUPABASE POSTGRESQL)
+# IMPORTANT: sslmode=require is mandatory for Supabase
+# ===============================
+# ===============================
+# DATABASE (SUPABASE SESSION POOLER - WORKING)
+# ===============================
+
+#spring.datasource.url=jdbc:postgresql://aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?user=postgres.szrdgankmpfbfowclrii&password=[House@Rental123]
+#spring.datasource.username=postgres.szrdgankmpfbfowclrii
+#spring.datasource.password=House@Rental123
+#spring.datasource.driver-class-name=org.postgresql.Driver
+#
+#spring.jpa.hibernate.ddl-auto=update
+#spring.jpa.show-sql=true
+#
+##spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+#spring.jpa.properties.hibernate.format_sql=true
+spring.datasource.url=jdbc:postgresql://aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require
+spring.datasource.username=postgres.szrdgankmpfbfowclrii
+spring.datasource.password=House@Rental123
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.properties.hibernate.format_sql=true
+
+# ===============================
+# JWT CONFIGURATION
+# Use a longer secret for production
+# ===============================
+app.jwt.secret=MySuperSecureJwtSecretKeyForHouseRentalApplication12345
+app.jwt.expiration-in-ms=86400000
+
+# ===============================
+# CLOUDINARY CONFIGURATION
+# ===============================
+cloudinary.cloud_name=dqwshkq2e
+cloudinary.api_key=689836127981171
+cloudinary.api_secret=wY9wwYVKo6lLmk0tkcbJRzgNVzA
+
+# ===============================
+# SERVER CONFIGURATION
+# ===============================
+server.port=8080

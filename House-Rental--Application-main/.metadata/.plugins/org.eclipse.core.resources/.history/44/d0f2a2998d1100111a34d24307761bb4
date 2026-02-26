@@ -1,0 +1,5 @@
+package com.housemaker.houserender.exception;
+
+public class GlobalExceptionHandler {
+
+}

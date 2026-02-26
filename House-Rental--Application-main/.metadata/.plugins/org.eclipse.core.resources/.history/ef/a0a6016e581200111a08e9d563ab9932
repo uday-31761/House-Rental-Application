@@ -1,0 +1,5 @@
+package com.housemaker.houserender.dto;
+
+public class HouseResponseDTO {
+
+}

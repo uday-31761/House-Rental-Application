@@ -1,0 +1,113 @@
+package com.housemaker.houserender.service;
+
+import java.io.IOException;
+import java.util.List;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.security.access.AccessDeniedException;
+
+import com.housemaker.houserender.dto.OwnerDetailsDTO;
+import com.housemaker.houserender.model.House;
+import com.housemaker.houserender.model.SearchRequest;
+import com.housemaker.houserender.model.User;
+import com.housemaker.houserender.repository.HouseRepository;
+import com.housemaker.houserender.repository.SearchRequestRepository;
+import com.housemaker.houserender.repository.UserRepository;
+
+@Service
+public class HouseServiceImpl implements HouseService {
+
+    private final HouseRepository houseRepository;
+    private final CloudinaryService cloudinaryService;
+    private final SearchRequestRepository searchRequestRepository;
+    private final UserRepository userRepository;
+
+    public HouseServiceImpl(HouseRepository houseRepository,
+                            CloudinaryService cloudinaryService,
+                            SearchRequestRepository searchRequestRepository,
+                            UserRepository userRepository) {
+        this.houseRepository = houseRepository;
+        this.cloudinaryService = cloudinaryService;
+        this.searchRequestRepository = searchRequestRepository;
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    public List<House> findAllHouses() {
+        return houseRepository.findAll();
+    }
+
+    @Override
+    public List<House> findHousesByOwner(User owner) {
+        return houseRepository.findByOwner(owner);
+    }
+
+    @Override
+    public House saveHouse(House house, MultipartFile videoFile)
+            throws IOException {
+
+        String videoUrl = cloudinaryService.uploadFile(videoFile);
+        house.setVideoUrl(videoUrl);
+
+        return houseRepository.save(house);
+    }
+
+    @Override
+    public House updateStatus(Long houseId, House.Status status) {
+
+        House house = houseRepository.findById(houseId)
+                .orElseThrow(() -> new RuntimeException("House not found"));
+
+        house.setStatus(status);
+
+        return houseRepository.save(house);
+    }
+
+    @Override
+    public OwnerDetailsDTO getOwnerDetails(Long houseId) {
+
+        Authentication auth =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        User seeker = userRepository.findByUsername(auth.getName())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        boolean allowed = searchRequestRepository
+                .existsBySeekerAndHouseIdAndStatus(
+                        seeker,
+                        houseId,
+                        SearchRequest.Status.ACCEPTED
+                );
+
+        if (!allowed) {
+//            throw new RuntimeException("Owner details not available");
+        	throw new AccessDeniedException("Owner details not available");
+        }
+
+        House house = houseRepository.findById(houseId)
+                .orElseThrow(() -> new RuntimeException("House not found"));
+
+        User owner = house.getOwner();
+
+        return new OwnerDetailsDTO(
+                owner.getUsername(),
+                owner.getEmail()
+        );
+    }
+
+    @Override
+    public List<House> filterHouses(double minPrice,
+                                    double maxPrice,
+                                    int capacity) {
+
+        return houseRepository
+                .findByPriceBetweenAndCapacityGreaterThanEqual(
+                        minPrice,
+                        maxPrice,
+                        capacity
+                );
+    }
+}
